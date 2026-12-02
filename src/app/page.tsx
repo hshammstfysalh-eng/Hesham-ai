@@ -193,8 +193,10 @@ function renameConversation(id: string) {
     if (!message.trim() || loading) return;
 
     const userText = message.trim();
-    const conversationId =
-  activeConversationId ?? crypto.randomUUID();
+   const conversationId =
+
+  activeConversationId ??
+  `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 if (!activeConversationId) {
   setActiveConversationId(conversationId);
@@ -285,7 +287,7 @@ startTypingAnimation();
 function newChat() {
   if (loading) return;
 
-  const newId = crypto.randomUUID();
+const newId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
   setConversations((prev) => [
     {
@@ -418,7 +420,7 @@ function newChat() {
 
       <section
   ref={chatContainerRef}
- onScroll={() => {
+  onScroll={() => {
   const container = chatContainerRef.current;
 
   if (!container) return;
@@ -430,8 +432,8 @@ function newChat() {
 
 shouldAutoScroll.current = distanceFromBottom < 50;
 
-setShowScrollButton(distanceFromBottom >= 50);
-}}
+setShowScrollButton(true);}}
+
 className="flex-1 min-h-0 p-6 overflow-y-auto"
 >
         <div className="max-w-3xl mx-auto space-y-5">
@@ -485,7 +487,7 @@ className="flex-1 min-h-0 p-6 overflow-y-auto"
      
         </div>
       </section>
-{true && (
+{showScrollButton && (
   <button
     onClick={() => {
       bottomRef.current?.scrollIntoView({
